@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-chart-line"></i> Sales Management System</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-module="target">Target Module</button>
+                <button class="nav-btn" data-module="sales">Sales Module</button>
+                <button class="nav-btn" data-module="finance">Finance Module</button>
+                <button class="nav-btn" data-module="report">Report Module</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Target Module -->
+            <section id="target-module" class="module active">
+                <h2><i class="fas fa-bullseye"></i> Target Module</h2>
+                <div class="target-form">
+                    <div class="form-group">
+                        <label for="product-name">Product/Service Name:</label>
+                        <input type="text" id="product-name" placeholder="Enter product or service name">
+                    </div>
+                    <div class="form-group">
+                        <label for="product-price">Price:</label>
+                        <input type="number" id="product-price" placeholder="Enter price" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="target-quantity">Target Sales Quantity:</label>
+                        <input type="number" id="target-quantity" placeholder="Enter target quantity">
+                    </div>
+                    <button class="btn btn-primary" onclick="addTarget()">
+                        <i class="fas fa-plus"></i> Add Target
+                    </button>
+                </div>
+                
+                <div class="targets-list">
+                    <h3>Targets</h3>
+                    <div id="targets-container"></div>
+                    <div class="total-target">
+                        <h4>Total Target Value: <span id="total-target-value">$0.00</span></h4>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sales Module -->
+            <section id="sales-module" class="module">
+                <h2><i class="fas fa-shopping-cart"></i> Sales Module</h2>
+                <div class="sales-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sale-date">Date:</label>
+                            <input type="date" id="sale-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="sale-product">Product/Service:</label>
+                            <select id="sale-product">
+                                <option value="">Select product</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sale-quantity">Quantity:</label>
+                            <input type="number" id="sale-quantity" placeholder="Enter quantity">
+                        </div>
+                        <div class="form-group">
+                            <label for="sale-price">Price:</label>
+                            <input type="number" id="sale-price" placeholder="Enter price" step="0.01">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="addSale()">
+                        <i class="fas fa-plus"></i> Add Sale
+                    </button>
+                </div>
+                
+                <div class="sales-list">
+                    <h3>Daily Sales Records</h3>
+                    <div id="sales-container"></div>
+                </div>
+            </section>
+
+            <!-- Finance Module -->
+            <section id="finance-module" class="module">
+                <h2><i class="fas fa-calculator"></i> Finance Module</h2>
+                <div class="finance-inputs">
+                    <div class="form-group">
+                        <label for="total-cost">Total Cost:</label>
+                        <input type="number" id="total-cost" placeholder="Enter total cost" step="0.01">
+                    </div>
+                    <button class="btn btn-secondary" onclick="calculateFinance()">
+                        <i class="fas fa-calculator"></i> Calculate Finance
+                    </button>
+                </div>
+                
+                <div class="finance-summary">
+                    <div class="finance-card">
+                        <h4>Total Sales</h4>
+                        <p id="total-sales">$0.00</p>
+                    </div>
+                    <div class="finance-card">
+                        <h4>Total Cost</h4>
+                        <p id="display-total-cost">$0.00</p>
+                    </div>
+                    <div class="finance-card">
+                        <h4>Profit</h4>
+                        <p id="total-profit">$0.00</p>
+                    </div>
+                </div>
+                
+                <div class="finance-filters">
+                    <h3>Filter Finance Data</h3>
+                    <div class="filter-controls">
+                        <div class="form-group">
+                            <label for="finance-date-from">From Date:</label>
+                            <input type="date" id="finance-date-from">
+                        </div>
+                        <div class="form-group">
+                            <label for="finance-date-to">To Date:</label>
+                            <input type="date" id="finance-date-to">
+                        </div>
+                        <div class="form-group">
+                            <label for="finance-product-filter">Product:</label>
+                            <select id="finance-product-filter">
+                                <option value="">All Products</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="filterFinance()">
+                            <i class="fas fa-filter"></i> Apply Filter
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Module -->
+            <section id="report-module" class="module">
+                <h2><i class="fas fa-file-alt"></i> Report Module</h2>
+                <div class="report-controls">
+                    <div class="filter-controls">
+                        <div class="form-group">
+                            <label for="report-date-from">From Date:</label>
+                            <input type="date" id="report-date-from">
+                        </div>
+                        <div class="form-group">
+                            <label for="report-date-to">To Date:</label>
+                            <input type="date" id="report-date-to">
+                        </div>
+                        <div class="form-group">
+                            <label for="report-product-filter">Product:</label>
+                            <select id="report-product-filter">
+                                <option value="">All Products</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-secondary" onclick="generateReport()">
+                            <i class="fas fa-sync"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="report-summary">
+                    <div class="report-card">
+                        <h4>Total Sales</h4>
+                        <p id="report-total-sales">$0.00</p>
+                    </div>
+                    <div class="report-card">
+                        <h4>Total Cost</h4>
+                        <p id="report-total-cost">$0.00</p>
+                    </div>
+                    <div class="report-card">
+                        <h4>Total Profit</h4>
+                        <p id="report-total-profit">$0.00</p>
+                    </div>
+                    <div class="report-card">
+                        <h4>Total Target Value</h4>
+                        <p id="report-total-target">$0.00</p>
+                    </div>
+                </div>
+                
+                <div class="report-actions">
+                    <button class="btn btn-primary" onclick="downloadCSV()">
+                        <i class="fas fa-download"></i> Download CSV
+                    </button>
+                    <button class="btn btn-primary" onclick="downloadPDF()">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </button>
+                </div>
+                
+                <div class="report-table">
+                    <h3>Detailed Report</h3>
+                    <div id="report-table-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
